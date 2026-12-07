@@ -2,7 +2,7 @@ import React, { useState, useMemo } from 'react';
 import axios from 'axios';
 import { toast } from 'sonner';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from './ui/sheet';
-import { Plus, Minus, Trash2, Truck, Store, ShoppingBag, Loader2, CheckCircle2, Copy, CreditCard, Banknote, Wallet } from 'lucide-react';
+import { X, Plus, Minus, Trash2, Truck, Store, ShoppingBag, Loader2, CheckCircle2, Copy, CreditCard, Banknote, Wallet } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 
 const BACKEND = process.env.REACT_APP_BACKEND_URL;
@@ -162,8 +162,17 @@ export default function CartSheet() {
 
     return (
         <Sheet open={isOpen} onOpenChange={(v) => { if (!v && step === 'placed') reset(); else setIsOpen(v); }}>
-            <SheetContent data-testid="cart-sheet" side="right" className="w-full sm:max-w-md p-0 bg-brand-cream border-l border-brand-line flex flex-col h-[100dvh] [&>button]:text-brand-cream [&>button]:opacity-100 [&>button]:top-4 [&>button]:right-4 [&>button]:p-2 [&>button>svg]:h-5 [&>button>svg]:w-5">
-                <SheetHeader className="bg-brand-ink text-brand-cream p-5 pr-14 border-b-2 border-brand-tan shrink-0 text-left">
+            <SheetContent data-testid="cart-sheet" side="right" className="w-full sm:max-w-md p-0 bg-brand-cream border-l border-brand-line flex flex-col h-[100dvh] [&>button.absolute]:hidden [&>button]:text-brand-cream [&>button]:opacity-100 [&>button]:top-4 [&>button]:right-4 [&>button]:p-2 [&>button>svg]:h-5 [&>button>svg]:w-5">
+                <SheetHeader className="bg-brand-ink text-brand-cream p-5 pr-14 border-b-2 border-brand-tan shrink-0 text-left relative">
+                    <button
+                        type="button"
+                        data-testid="cart-close-btn"
+                        aria-label="Close cart"
+                        onClick={() => { if (step === 'placed') reset(); else setIsOpen(false); }}
+                        className="absolute right-3 top-1/2 -translate-y-1/2 h-10 w-10 grid place-items-center rounded-full bg-brand-cream text-brand-ink hover:bg-brand-tan hover:text-white active:scale-95 transition-colors"
+                    >
+                        <X size={20} />
+                    </button>
                     <SheetTitle className="font-display uppercase text-2xl tracking-wider text-brand-cream flex items-center gap-3">
                         <ShoppingBag size={20} />
                         {step === 'placed' ? 'Order Placed' : `Your Cart · ${count}`}
