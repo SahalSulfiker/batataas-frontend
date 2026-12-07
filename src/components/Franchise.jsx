@@ -21,12 +21,12 @@ export default function Franchise() {
                     </div>
                     <div className="md:col-span-4 flex md:justify-end">
                         <a
-                            href="tel:+918606470269"
+                            href="tel:+919061673057"
                             data-testid="franchise-call-btn"
                             className="group inline-flex items-center gap-3 px-6 py-4 rounded-full bg-brand-ink text-brand-cream font-body font-bold uppercase tracking-widest text-xs hover:bg-brand-tan transition-colors"
                         >
                             <Phone size={16}/>
-                            <span>+91 86064 70269</span>
+                            <span>+91 90616 73057</span>
                             <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                         </a>
                     </div>

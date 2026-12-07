@@ -50,7 +50,7 @@ export default function Footer({ branches }) {
                         <ul className="space-y-3 text-sm font-body">
                             <li><a href="tel:+918111980269" className="inline-flex items-center gap-2 text-brand-cream/85 hover:text-brand-tan"><Phone size={13}/> +91 81119 80269</a></li>
                             <li><a href="tel:+919061160269" className="inline-flex items-center gap-2 text-brand-cream/85 hover:text-brand-tan"><Phone size={13}/> +91 90611 60269</a></li>
-                            <li><a href="tel:+918606470269" className="inline-flex items-center gap-2 text-brand-cream/85 hover:text-brand-tan"><Phone size={13}/> +91 86064 70269 <span className="text-brand-cream/50">· Franchise</span></a></li>
+                            <li><a href="tel:+919061673057" className="inline-flex items-center gap-2 text-brand-cream/85 hover:text-brand-tan"><Phone size={13}/> +91 90616 73057 <span className="text-brand-cream/50">· Franchise</span></a></li>
                         </ul>
                     </div>
                 </div>
