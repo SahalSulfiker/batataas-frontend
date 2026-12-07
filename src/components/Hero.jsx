@@ -10,18 +10,18 @@ const SLIDES = [
     },
     {
         img: 'https://images.pexels.com/photos/20535803/pexels-photo-20535803.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=1200&w=1400',
-        label: 'Chicken Loaded Fries',
+        label: 'Classic Chicken Loaded Fries',
         price: '₹180',
     },
     {
         img: 'https://images.pexels.com/photos/33037756/pexels-photo-33037756.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=1200&w=1400',
         label: 'Fried Chicken',
-        price: 'from ₹160',
+        price: 'from ₹270',
     },
     {
-        img: 'https://images.pexels.com/photos/36741809/pexels-photo-36741809.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=1200&w=1400',
-        label: 'Beef Smash Burger',
-        price: '₹170',
+        img: '/images/zinger burger.jpg',
+        label: 'Zinger Burger',
+        price: '₹150',
     },
 ];
 

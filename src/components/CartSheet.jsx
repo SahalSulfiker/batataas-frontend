@@ -12,7 +12,7 @@ const BRANCH_OPTIONS = [
     { id: 'wandoor', label: 'Wandoor · Opp CH Button House' },
 ];
 
-const SAVER_SHOT = { id: 'saver-shot', name: 'Saver Shot', price: 10, image: '/images/saver-shot.jpg' };
+const SAVER_SHOT = { id: 'saver-shot', name: 'Saver Shot', price: 20, image: '/images/saver-shot.jpg' };
 
 function loadRazorpayScript() {
     return new Promise((resolve) => {
@@ -29,7 +29,7 @@ function loadRazorpayScript() {
 function SaverShotUpsell({ onAdd }) {
     return (
         <div data-testid="saver-shot-upsell" className="flex items-center gap-3 bg-white rounded-2xl p-3 border-2 border-dashed border-brand-tan">
-            <img src={SAVER_SHOT.image} alt={SAVER_SHOT.name} className="h-16 w-16 rounded-xl object-cover" />
+            <img src={SAVER_SHOT.image} alt={SAVER_SHOT.name} className="h-16 w-16 shrink-0 rounded-xl object-cover" />
             <div className="flex-1 min-w-0">
                 <div className="font-display uppercase text-base text-brand-ink">🔥 Cool it down?</div>
                 <p className="font-body text-xs text-brand-muted">
@@ -162,8 +162,8 @@ export default function CartSheet() {
 
     return (
         <Sheet open={isOpen} onOpenChange={(v) => { if (!v && step === 'placed') reset(); else setIsOpen(v); }}>
-            <SheetContent data-testid="cart-sheet" side="right" className="w-full sm:max-w-md p-0 bg-brand-cream border-l border-brand-line flex flex-col">
-                <SheetHeader className="bg-brand-ink text-brand-cream p-6 border-b-2 border-brand-tan">
+            <SheetContent data-testid="cart-sheet" side="right" className="w-full sm:max-w-md p-0 bg-brand-cream border-l border-brand-line flex flex-col h-[100dvh] [&>button]:text-brand-cream [&>button]:opacity-100 [&>button]:top-4 [&>button]:right-4 [&>button]:p-2 [&>button>svg]:h-5 [&>button>svg]:w-5">
+                <SheetHeader className="bg-brand-ink text-brand-cream p-5 pr-14 border-b-2 border-brand-tan shrink-0 text-left">
                     <SheetTitle className="font-display uppercase text-2xl tracking-wider text-brand-cream flex items-center gap-3">
                         <ShoppingBag size={20} />
                         {step === 'placed' ? 'Order Placed' : `Your Cart · ${count}`}
@@ -184,7 +184,7 @@ export default function CartSheet() {
 
                 {/* PLACED */}
                 {step === 'placed' && placed && (
-                    <div className="flex-1 overflow-y-auto p-6 space-y-5">
+                    <div className="flex-1 min-h-0 overflow-y-auto p-6 space-y-5">
                         <div className="rounded-2xl bg-white border border-brand-line p-5">
                             <div className="flex items-start gap-3">
                                 <div className="h-10 w-10 rounded-full bg-brand-tan/15 grid place-items-center text-brand-tan mt-1"><CheckCircle2 size={20} /></div>
@@ -224,12 +224,12 @@ export default function CartSheet() {
                 {/* CART OR DETAILS */}
                 {count > 0 && step !== 'placed' && (
                     <>
-                        <div className="flex-1 overflow-y-auto p-5 space-y-3">
+                        <div className="flex-1 min-h-0 overflow-y-auto p-5 space-y-3">
                             {step === 'cart' && (
                                 <>
                                     {items.map((it) => (
                                         <div key={it.id} data-testid={`cart-line-${it.id}`} className="flex gap-3 bg-white rounded-2xl p-3 border border-brand-line">
-                                            <img src={it.image} alt={it.name} className="h-20 w-20 rounded-xl object-cover" />
+                                            <img src={it.image} alt={it.name} className="h-20 w-20 shrink-0 rounded-xl object-cover" />
                                             <div className="flex-1 min-w-0">
                                                 <div className="font-display uppercase text-base text-brand-ink truncate">{it.name}</div>
                                                 <div className="font-body text-sm text-brand-tan font-bold">₹{it.price}</div>
@@ -330,7 +330,7 @@ export default function CartSheet() {
                             )}
                         </div>
 
-                        <div className="border-t border-brand-line bg-white p-5 space-y-3">
+                        <div className="border-t border-brand-line bg-white p-4 sm:p-5 pb-[max(1rem,env(safe-area-inset-bottom))] space-y-3 shrink-0">
                             <div data-testid="order-type-toggle" className="grid grid-cols-2 gap-2 p-1 rounded-full bg-brand-cream">
                                 <button data-testid="order-type-delivery-btn" onClick={() => { setOrderType('delivery'); }} className={`flex items-center justify-center gap-2 py-2 rounded-full font-body font-bold text-xs uppercase tracking-widest transition-all ${orderType==='delivery'?'bg-brand-tan text-white':'text-brand-muted'}`}><Truck size={14}/> Delivery</button>
                                 <button data-testid="order-type-dinein-btn" onClick={() => { setOrderType('dine-in'); }} className={`flex items-center justify-center gap-2 py-2 rounded-full font-body font-bold text-xs uppercase tracking-widest transition-all ${orderType==='dine-in'?'bg-brand-ink text-brand-cream':'text-brand-muted'}`}><Store size={14}/> Dine-in</button>

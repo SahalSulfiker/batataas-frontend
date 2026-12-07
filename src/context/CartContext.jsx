@@ -1,12 +1,24 @@
 import React, { createContext, useContext, useState, useMemo, useCallback, useEffect } from 'react';
+import { FALLBACK_MENU } from '../data/menuData';
 
 const CartContext = createContext(null);
+
+// Keep saved carts in sync with the current menu (drop removed items, refresh prices)
+const MENU_BY_ID = {};
+Object.values(FALLBACK_MENU.items).flat().forEach((m) => { MENU_BY_ID[m.id] = m; });
+
+const syncCart = (saved) => {
+    if (!Array.isArray(saved)) return [];
+    return saved
+        .filter((c) => MENU_BY_ID[c.id])
+        .map((c) => ({ ...c, name: MENU_BY_ID[c.id].name, price: MENU_BY_ID[c.id].price, image: MENU_BY_ID[c.id].image }));
+};
 
 export const CartProvider = ({ children }) => {
     const [items, setItems] = useState(() => {
         try {
             const raw = localStorage.getItem('batatas_cart');
-            return raw ? JSON.parse(raw) : [];
+            return raw ? syncCart(JSON.parse(raw)) : [];
         } catch { return []; }
     });
     const [orderType, setOrderType] = useState('delivery');
