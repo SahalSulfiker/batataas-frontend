@@ -30,8 +30,8 @@ export const FALLBACK_MENU = {
             { id: "zinger", name: "Zinger Burger", price: 150, desc: "Crispy spiced chicken fillet with fresh lettuce and creamy mayo.", image: "/images/zinger burger.jpg" },
         ],
         "Drinks": [
-            { id: "lime-juice", name: "Lime Juice", price: 35, desc: "Freshly squeezed lime juice — zesty and refreshing.", image: "/images/lime juice.jpg" },
-            { id: "mint-lime", name: "Mint Lime Juice", price: 50, desc: "Cool mint meets zesty lime.", image: "/images/new mint lime.jpg" },
+            { id: "lime-juice", name: "Lime Juice", price: 25, desc: "Freshly squeezed lime juice — zesty and refreshing.", image: "/images/lime juice.jpg" },
+            { id: "mint-lime", name: "Mint Lime Juice", price: 30, desc: "Cool mint meets zesty lime.", image: "/images/new mint lime.jpg" },
             { id: "mango-juice", name: "Mango Juice", price: 70, desc: "Thick, sweet, sun-ripened mango.", image: "/images/mango juice.jpg" },
             { id: "strawberry-juice", name: "Strawberry Juice", price: 70, desc: "Fresh strawberries blended smooth.", image: "/images/new stawberry.jpg" },
             { id: "chikku-juice", name: "Chikku Juice", price: 70, desc: "Creamy sapodilla shake — a tropical classic.", image: "/images/chikku juice.jpg" },
