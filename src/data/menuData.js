@@ -4,7 +4,7 @@ export const FALLBACK_MENU = {
     items: {
         "Signature": [
             { id: "chicken-loaded", name: "Classic Chicken Loaded Fries", price: 180, desc: "Crispy fries smothered with spicy chicken, cheese and sauces.", image: "/images/chicken loaded fries.jpg" },
-            { id: "nashville-loaded", name: "Nashville Chicken Loaded Fries", price: 180, desc: "Fries loaded with Nashville-style hot chicken, cheese and sauces.", image: "/images/chicken loaded fries.jpg" },
+            { id: "nashville-loaded", name: "Nashville Chicken Loaded Fries", price: 180, desc: "Fries loaded with Nashville-style hot chicken, cheese and sauces.", image: "/images/nashville-loaded-fries.jpg" },
             { id: "sausage-loaded", name: "Sausage Loaded Fries", price: 200, desc: "Loaded with juicy sausages, cheese, and smoky sauces.", image: "/images/sausage loaded fries.jpeg" },
             { id: "machos", name: "Machos", price: 210, desc: "Nacho-style loaded fries — cheesy, crunchy, irresistible.", image: "/images/machos.jpeg" },
             { id: "hell-fire", name: "Hell Fire Combo", price: 399, desc: "4 spicy Hot Wings + 4 crispy Hot Strips, served with golden, crunchy fries.", image: "/images/hell-fire.jpg" },
@@ -35,7 +35,7 @@ export const FALLBACK_MENU = {
             { id: "mango-juice", name: "Mango Juice", price: 70, desc: "Thick, sweet, sun-ripened mango.", image: "/images/mango juice.jpg" },
             { id: "strawberry-juice", name: "Strawberry Juice", price: 70, desc: "Fresh strawberries blended smooth.", image: "/images/new stawberry.jpg" },
             { id: "chikku-juice", name: "Chikku Juice", price: 70, desc: "Creamy sapodilla shake — a tropical classic.", image: "/images/chikku juice.jpg" },
-            { id: "coconut-juice", name: "Tender Coconut Juice", price: 70, desc: "Fresh, cool tender coconut.", image: "/images/lime juice.jpg" },
+            { id: "coconut-juice", name: "Tender Coconut Juice", price: 70, desc: "Fresh, cool tender coconut.", image: "/images/tender-coconut-juice.webp" },
             { id: "passion-mojito", name: "Passion Fruit Mojito", price: 90, desc: "Passion fruit, mint, lime — the ultimate refresher.", image: "/images/passion fruit mojito.jpg" },
             { id: "mint-mojito", name: "Mint Lime Mojito", price: 90, desc: "Classic minty-lime mojito — cool, crisp, iconic.", image: "/images/new mint mojito.jpg" },
             { id: "blue-mojito", name: "Blue Curaçao Mojito", price: 90, desc: "Tropical blue curaçao swirled with mint and lime.", image: "/images/blue mojito new.png" },
